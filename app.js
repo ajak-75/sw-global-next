@@ -28,8 +28,12 @@
       "hero.l2": "미래지식산업의",
       "hero.l3": "기준",
       "hero.lead": "중국 현지 20년 네트워크 위에 소싱·디지털·AI 플랫폼·K-컬처 IP를 세우는 브랜드 홀딩스.",
-      "hero.cap1": "FIG. 01",
-      "hero.cap2": "ORBITAL-O — OFFICIAL MARK",
+      "index.label": "4개 사업부",
+      "index.aria": "사업부 바로가기",
+      "index.1": "중국 소싱 지원",
+      "index.2": "SNS 광고 · 웹 제작 대행",
+      "index.3": "AI · 플랫폼 개발",
+      "index.4": "K-컬처 IP · 콘텐츠",
       "meta.korea": "REPUBLIC OF KOREA",
       "meta.divisions": "04 DIVISIONS",
       "scroll.hint": "SCROLL",
@@ -164,8 +168,12 @@
       "hero.l2": "for Future",
       "hero.l3": "Knowledge Industries",
       "hero.lead": "A brand holding company building sourcing, digital, AI platforms and K-culture IP on twenty years of local network in China.",
-      "hero.cap1": "FIG. 01",
-      "hero.cap2": "ORBITAL-O — OFFICIAL MARK",
+      "index.label": "04 DIVISIONS",
+      "index.aria": "Division index",
+      "index.1": "Global B2B Sourcing Support",
+      "index.2": "Digital Ads & Web Agency",
+      "index.3": "AI & Platform Development",
+      "index.4": "K-Culture IP & Content",
       "meta.korea": "REPUBLIC OF KOREA",
       "meta.divisions": "04 DIVISIONS",
       "scroll.hint": "SCROLL",
@@ -569,8 +577,9 @@
   gsap.set(".hero-eyebrow", { autoAlpha: 0 });
   gsap.set(".hero-eyebrow-rule", { scaleX: 0 });
   gsap.set(".hero-lead", { autoAlpha: 0, y: 16 });
-  gsap.set(".hero-mark", { autoAlpha: 0 });
-  gsap.set(".hero-mark-glyph", { scale: 0.86, rotation: -12 });
+  gsap.set(".hero-index-head", { autoAlpha: 0 });
+  gsap.set(".hero-index-line", { scaleX: 0 });
+  gsap.set(".hero-index-item", { autoAlpha: 0, y: 14 });
   gsap.set(".hero-meta li", { autoAlpha: 0, y: 10 });
   gsap.set(".hero-scroll", { autoAlpha: 0 });
 
@@ -579,8 +588,9 @@
     .to(".hero-eyebrow", { autoAlpha: 1, duration: 0.8 }, 0.05)
     .to(".hero-eyebrow-rule", { scaleX: 1, duration: 1.1 }, 0.05)
     .to(heroLines, { yPercent: 0, duration: 1.3, stagger: 0.1 }, 0.18)
-    .to(".hero-mark", { autoAlpha: 1, duration: 1.3 }, 0.5)
-    .to(".hero-mark-glyph", { scale: 1, rotation: 0, duration: 1.9 }, 0.5)
+    .to(".hero-index-head", { autoAlpha: 1, duration: 0.8 }, 0.5)
+    .to(".hero-index-line", { scaleX: 1, duration: 1.1 }, 0.5)
+    .to(".hero-index-item", { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09 }, 0.58)
     .to(".hero-lead", { autoAlpha: 1, y: 0, duration: 1.0 }, 0.85)
     .to(".hero-meta li", { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.06 }, 0.95)
     .to(".hero-scroll", { autoAlpha: 1, duration: 0.9 }, 1.0);
@@ -791,19 +801,39 @@
     });
   }
 
-  /* -- RAIL: jump to a division ------------------------------------------- */
+  /* -- DIVISION JUMP: hero index rows + showcase rail ---------------------- */
+  function jumpToDivision(i) {
+    if (!sec) return;
+    if (sec.classList.contains("is-showcase")) {
+      var rect = sec.getBoundingClientRect();
+      var top = rect.top + window.pageYOffset;
+      var dist = sec.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + dist * (i / 4) + 1, behavior: "smooth" });
+    } else {
+      var item = sec.querySelector('.div-item[data-div="' + i + '"]');
+      if (!item) return;
+      var hd = document.getElementById("siteHeader");
+      var off = (hd ? hd.offsetHeight : 64) + 16;
+      var y = item.getBoundingClientRect().top + window.pageYOffset - off;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  }
+
   if (sec) {
     gsap.utils.toArray(".div-rail-labels button", sec).forEach(function (btn) {
       btn.addEventListener("click", function () {
-        if (!sec.classList.contains("is-showcase")) return;
-        var i = parseInt(btn.getAttribute("data-go"), 10) || 0;
-        var rect = sec.getBoundingClientRect();
-        var top = rect.top + window.pageYOffset;
-        var dist = sec.offsetHeight - window.innerHeight;
-        window.scrollTo({ top: top + dist * (i / 4) + 1, behavior: "smooth" });
+        jumpToDivision(parseInt(btn.getAttribute("data-go"), 10) || 0);
       });
     });
   }
+
+  gsap.utils.toArray(".hero-index-row").forEach(function (row) {
+    row.addEventListener("click", function (e) {
+      if (!sec) return;
+      e.preventDefault();
+      jumpToDivision(parseInt(row.getAttribute("data-go"), 10) || 0);
+    });
+  });
 
   /* -- REFRESH hooks ------------------------------------------------------ */
   window.__swgAfterLang = function () {
