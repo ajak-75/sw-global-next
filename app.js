@@ -808,7 +808,10 @@
       var rect = sec.getBoundingClientRect();
       var top = rect.top + window.pageYOffset;
       var dist = sec.offsetHeight - window.innerHeight;
-      window.scrollTo({ top: top + dist * (i / 4) + 1, behavior: "smooth" });
+      // land inside the settled part of division i's pinned window
+      // (its wipe/copy transition runs from i/4 and finishes ~0.55 later)
+      var frac = (i + 0.8) / 4;
+      window.scrollTo({ top: top + dist * frac + 1, behavior: "smooth" });
     } else {
       var item = sec.querySelector('.div-item[data-div="' + i + '"]');
       if (!item) return;
