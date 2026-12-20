@@ -134,7 +134,7 @@
       "modal.submit": "메일 문안 만들기",
       "modal.note": "입력하신 내용은 어디에도 전송되지 않고, 메일 문안으로만 정리됩니다.",
       "modal.resultTitle": "메일 문안이 준비되었습니다.",
-      "modal.resultDesc": "아래 버튼을 누르면 메일 앱이 열립니다. 메일 앱이 없다면 ajakstudiolab@gmail.com 으로 직접 보내 주세요.",
+      "modal.resultDesc": "아래 버튼을 누르면 메일 앱이 열립니다. 메일 앱이 없다면 swglobal.group.hq@gmail.com 으로 직접 보내 주세요.",
       "modal.openMail": "메일 앱으로 열기",
       "modal.copy": "문안 복사",
       "modal.again": "다시 작성",
@@ -274,7 +274,7 @@
       "modal.submit": "Compose email",
       "modal.note": "Nothing you type is sent anywhere — it is only arranged into an email draft.",
       "modal.resultTitle": "Your email draft is ready.",
-      "modal.resultDesc": "Press the button below to open your mail app. Without one, write to ajakstudiolab@gmail.com directly.",
+      "modal.resultDesc": "Press the button below to open your mail app. Without one, write to swglobal.group.hq@gmail.com directly.",
       "modal.openMail": "Open in mail app",
       "modal.copy": "Copy message",
       "modal.again": "Edit again",
@@ -437,7 +437,7 @@
     var copyMailTimer = null;
     copyMail.addEventListener("click", function () {
       var original = I18N[currentLang]["contact.copyBtn"];
-      copyText("ajakstudiolab@gmail.com", function (ok) {
+      copyText("swglobal.group.hq@gmail.com", function (ok) {
         copyMail.textContent = ok ? I18N[currentLang]["contact.copied"] : original;
         if (copyMailTimer) clearTimeout(copyMailTimer);
         copyMailTimer = setTimeout(function () { copyMail.textContent = I18N[currentLang]["contact.copyBtn"]; }, 2200);
@@ -537,7 +537,7 @@
       lastMail = { subject: subject, body: bodyText, full: subject + "\n\n" + bodyText };
 
       preview.textContent = lastMail.full;
-      mailtoGo.setAttribute("href", "mailto:ajakstudiolab@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText));
+      mailtoGo.setAttribute("href", "mailto:swglobal.group.hq@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText));
       inqCopyStatus.textContent = "";
       formStep.hidden = true;
       resultStep.hidden = false;
